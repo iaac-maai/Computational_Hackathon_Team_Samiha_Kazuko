@@ -1,0 +1,13 @@
+<section id="algorithm">
+<p class="eyebrow">Inside the LED Wall component</p>
+<h2>Six steps, every frame</h2>
+<div class="steps" style="margin-top:auto">
+<div class="step rise"><p class="n">1</p><div><h3>LED grid</h3><p>Points every <i>spacing</i> on the wall, rebuilt only when size changes.</p></div></div>
+<div class="step rise"><p class="n">2</p><div><h3>Body</h3><p>Thick segments from the dancer, your curves or the webcam skeleton.</p></div></div>
+<div class="step rise d1"><p class="n">3</p><div><h3>Lighting</h3><p>Distance to the body: inside = full colour, near = soft glow. Webcam mask lights every LED inside you.</p></div></div>
+<div class="step rise d1"><p class="n">4</p><div><h3>Trail</h3><p>Each lit LED keeps a share of its brightness, so movement leaves a fading echo.</p></div></div>
+<div class="step rise d2"><p class="n">5</p><div><h3>Sparkles</h3><p>Particles are born on the outline, fly outwards with light gravity and fade to white dots.</p></div></div>
+<div class="step rise d2"><p class="n">6</p><div><h3>Draw and repeat</h3><p>Two point clouds on a black panel, then Grasshopper is asked to run again in 20 ms.</p></div></div>
+</div>
+<aside>Speed trick: only LEDs near each limb are tested, and only lit LEDs are recoloured each frame. That keeps about 4,000 to 6,000 LEDs at 15 to 20 frames per second in plain Python.</aside>
+</section>

@@ -1,11 +1,11 @@
-﻿# LED Wall Simulator
+# LED Wall Simulator
 
 **Rhino 8 + Grasshopper tool to design interactive LED walls that react to a moving body**:
 a built-in dancer, your own Rhino curves, or *you*, live through a webcam (MediaPipe).
 
 ![LED wall demo](media/screenshot_demo.png)
 
-<!-- Demo video: media/led_wall_demo.mp4 -->
+Demo video: [media/led_wall_demo.mp4](media/led_wall_demo.mp4) (19 s, dancer mode + slider changes)
 
 ## What it does
 
