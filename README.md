@@ -50,5 +50,5 @@ system architecture, message format, limits, troubleshooting and future work.
 
 ## Credits
 
-IAAC Computational Design hackathon, December 2026.
+IAAC Computational Design hackathon, December 2026. Team: Kazuko Nakao, Samiha Abeda.
 Uses Google MediaPipe (Apache 2.0) and OpenCV.

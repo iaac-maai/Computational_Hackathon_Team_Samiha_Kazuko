@@ -5,6 +5,7 @@ to a person's movement. You can drive it with a built-in dancer, with your own
 curves drawn in Rhino, or live with your own body through a webcam.
 
 > Draft for the IAAC Computational Design hackathon, December 2026.
+> Team: Kazuko Nakao, Samiha Abeda.
 
 ---
 
