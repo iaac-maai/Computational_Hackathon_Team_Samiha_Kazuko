@@ -1,0 +1,22 @@
+﻿{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Webcam -> LED wall",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/led_wall/webcam/body_tracker.py",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Fake body (no camera) -> LED wall",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/led_wall/webcam/body_tracker.py",
+      "args": ["--fake"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    }
+  ]
+}
