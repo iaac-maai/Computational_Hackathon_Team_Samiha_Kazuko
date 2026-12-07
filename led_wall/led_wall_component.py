@@ -1,8 +1,9 @@
 # Lux Map Simulator - LED Wall component - Grasshopper Python 3 Script component (Rhino 8).
 #
 # A grid of LEDs on a vertical wall (XZ plane, look at it in the Front view).
-# A moving "body" lights up the LEDs it covers, makes a soft glow around it,
-# leaves a fading trail, and throws off white sparkle particles that drift away.
+# The look: a glowing white body with a coloured halo, rainbow "silk" streams that
+# pour off the limbs that MOVE and curl in a slow flow field, a twinkling starfield
+# over the whole wall, and a blue glow line along the floor.
 #
 # Body source:
 #   - nothing connected to `body`  -> a built-in dancing stick figure
@@ -16,8 +17,8 @@
 #   height    wall height
 #   spacing   distance between LEDs (smaller = more LEDs, slower)
 #   glow      radius of the soft glow around the body
-#   sparkle   how many particles fly off each frame
-#   hue       LED colour (0..1 around the colour wheel)
+#   sparkle   how many stream particles are born per frame (more when you move fast)
+#   hue       start colour of the rainbow (0..1 around the colour wheel)
 #   trail     how long lit LEDs keep glowing (0 = none, 0.95 = long)
 #   body      optional curves (list)
 #   webcam    True = listen to webcam/body_tracker.py (UDP port 6000);
@@ -37,6 +38,18 @@ import Rhino.Geometry as rg
 import Grasshopper
 import scriptcontext as sc
 
+# ---------------------------------------------------------------- the look
+# Change these numbers to tune the effect (no new sliders needed).
+STAR_DENSITY = 0.035     # share of LEDs that are twinkling stars (0 = no stars)
+STAR_LEVEL = 0.35        # star brightness (0..1)
+FLOOR_ROWS = 3           # rows of the blue glow line at the bottom (0 = none)
+FLOOR_LEVEL = 0.7        # brightness of the floor line
+FLOOR_HUE = 0.62         # colour of the floor line (0.62 = blue)
+FLOW = 0.9               # how strongly the streams curl (0 = straight lines)
+PARTICLE_LIFE = 2.2      # seconds a stream particle lives
+RAINBOW = 0.45           # how much the colour changes across the wall (0 = one colour)
+MAX_PARTICLES = 4000
+
 
 def _hsv(h, s, v):
     """HSV (0..1) -> System.Drawing.Color"""
@@ -46,6 +59,12 @@ def _hsv(h, s, v):
     p, q, t = v * (1 - s), v * (1 - s * f), v * (1 - s * (1 - f))
     r, g, b = [(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)][i % 6]
     return System.Drawing.Color.FromArgb(int(r * 255), int(g * 255), int(b * 255))
+
+
+def _rgb(h, s, v):
+    """HSV (0..1) -> (r, g, b) tuple of 0..255"""
+    c = _hsv(h, s, min(max(v, 0.0), 1.0))
+    return (c.R, c.G, c.B)
 
 
 def _seg_dist(px, pz, ax, az, bx, bz):
@@ -176,7 +195,7 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
 
     # ---------------------------------------------------------------- state
     def _state(self):
-        key = "ledwall_v2_" + str(ghenv.Component.InstanceGuid)
+        key = "ledwall_v3_" + str(ghenv.Component.InstanceGuid)
         st = sc.sticky.get(key)
         if st is None:
             st = {"t": 0.0, "last": time.time(), "grid_key": None,
@@ -212,6 +231,10 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
             st["grid_key"] = gk
             st["energy"] = {}           # index -> brightness, only for lit LEDs
             st["particles"] = []
+            st["prev_segs"] = None
+            rnd = random.Random(7)
+            st["stars"] = [(rnd.randrange(nx * nz), rnd.random(), rnd.uniform(0, 6.3), rnd.uniform(1.0, 4.0))
+                           for _ in range(int(nx * nz * STAR_DENSITY))]
             st["pts"] = [rg.Point3d(ix * sp, 0, iz * sp) for iz in range(nz) for ix in range(nx)]
             off_cloud = rg.PointCloud()
             off_cloud.AddRange(st["pts"])
@@ -242,6 +265,10 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
                 segs, source = dancer(t, W, H), "built-in dancer"
         if cam_status:
             source += " | " + cam_status
+
+        # HIGH QUALITY: led_show.py sends the finished LED picture -> just show it
+        if cam is not None and cam.get("led"):
+            return self._show_led_picture(cam["led"], W, H, st, now, run, source)
 
         # 0) fade the trail of the previous frame
         if run:
@@ -296,10 +323,28 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
                             md[(j - 1) * mw + i] == "0" or md[(j + 1) * mw + i] == "0"):
                         edge_cells.append(((i + 0.5) / mw * W, (1 - (j + 0.5) / mh) * H))
 
-        # 2) sparkle particles: born on the body edge, fly outwards, fade
+        # 2) stream particles: born on the limbs that MOVE, carried by their speed,
+        #    then curled by a slow flow field. Each keeps the colour it was born with.
         parts = st["particles"]
+        prev = st.get("prev_segs")
+        st["prev_segs"] = segs
+        moving = []                       # (x, z, vx, vz, speed, thickness)
+        if run and segs and prev and len(prev) == len(segs) and dt > 1e-4:
+            for (ax, az, bx, bz, th), (pax, paz, pbx, pbz, _) in zip(segs, prev):
+                for u in (0.0, 0.5, 1.0):
+                    x, z = ax + (bx - ax) * u, az + (bz - az) * u
+                    vx = (x - (pax + (pbx - pax) * u)) / dt
+                    vz = (z - (paz + (pbz - paz) * u)) / dt
+                    v_ = math.hypot(vx, vz)
+                    if H * 0.08 < v_ < H * 20:          # ignore still limbs and jumps
+                        moving.append((x, z, vx, vz, v_, th))
+
+        def _birth_hue(x):
+            return hue + RAINBOW * (x / W) + 0.12 * math.sin(t * 0.5) + random.uniform(-0.03, 0.03)
+
         if run and (segs or edge_cells):
-            for _ in range(sparkle):
+            # a few slow particles all around the outline (a soft shimmer)
+            for _ in range(max(1, sparkle // 4)):
                 ang = random.uniform(0, 2 * math.pi)
                 if edge_cells:
                     px, pz = random.choice(edge_cells)
@@ -308,37 +353,73 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
                     u = random.random()
                     px = ax + (bx - ax) * u + math.cos(ang) * th
                     pz = az + (bz - az) * u + math.sin(ang) * th
-                v = random.uniform(0.3, 1.2) * H * 0.25
-                parts.append([px, pz, math.cos(ang) * v, math.sin(ang) * v + 0.1 * v, 1.0])
+                v = random.uniform(0.05, 0.25) * H
+                parts.append([px, pz, math.cos(ang) * v, math.sin(ang) * v, 1.0, _birth_hue(px)])
+            # the streams: many particles where the body moves fast
+            if moving:
+                total = sum(m[4] for m in moving)
+                n_move = int(sparkle * min(4.0, total / (H * 3.0)))
+                weights = [m[4] for m in moving]
+                for m in random.choices(moving, weights=weights, k=n_move):
+                    x, z, vx, vz, _, th = m
+                    ang = random.uniform(0, 2 * math.pi)
+                    k = random.uniform(0.2, 0.55)
+                    px, pz = x + math.cos(ang) * th, z + math.sin(ang) * th
+                    parts.append([px, pz, vx * k + random.gauss(0, 0.04) * H,
+                                  vz * k + random.gauss(0, 0.04) * H, 1.0, _birth_hue(px)])
         if run:
             alive = []
+            drag = math.exp(-1.4 * dt * speed)
             for p in parts:
+                # slow swirling flow field -> silky curls
+                fx = math.sin(p[1] / H * 5.0 + t * 0.7) + 0.5 * math.sin(p[1] / H * 11.0 - t * 1.3)
+                fz = math.cos(p[0] / W * 5.0 - t * 0.6) + 0.5 * math.cos(p[0] / W * 9.0 + t * 1.1)
+                p[2] = p[2] * drag + fx * FLOW * H * dt * speed
+                p[3] = p[3] * drag + (fz * FLOW - 0.15) * H * dt * speed
                 p[0] += p[2] * dt * speed
                 p[1] += p[3] * dt * speed
-                p[3] -= 0.15 * dt * speed          # a little gravity
-                p[4] -= dt * speed * 0.8           # fade out
+                p[4] -= dt * speed / PARTICLE_LIFE
                 if p[4] > 0 and 0 <= p[0] <= W and 0 <= p[1] <= H:
                     alive.append(p)
-            parts[:] = alive[-3000:]
+            parts[:] = alive[-MAX_PARTICLES:]
 
-        spark = {}
+        # 3) colour of every LED that is not off: index -> (r, g, b), plus brightness
+        cols, bright = {}, {}
+
+        def _put(i, rgb, b):
+            old = cols.get(i)
+            if old is None:
+                cols[i] = rgb
+            else:
+                cols[i] = (min(old[0] + rgb[0], 255), min(old[1] + rgb[1], 255), min(old[2] + rgb[2], 255))
+            if b > bright.get(i, 0.0):
+                bright[i] = min(b, 1.0)
+
+        # a) starfield: a few LEDs twinkle all over the wall
+        for i, h, ph, rate in st["stars"]:
+            b = STAR_LEVEL * (0.25 + 0.75 * (0.5 + 0.5 * math.sin(t * rate + ph)) ** 3)
+            _put(i, _rgb(h, 0.55, b), b)
+        # b) glow line along the floor
+        for iz in range(min(FLOOR_ROWS, nz)):
+            for ix in range(nx):
+                b = FLOOR_LEVEL * (1.0 - iz / float(max(FLOOR_ROWS, 1))) * (0.75 + 0.25 * math.sin(t * 1.5 + ix * 0.15))
+                _put(iz * nx + ix, _rgb(FLOOR_HUE, 0.85, b), b)
+        # c) the body: white core, coloured glow and trail
+        hr, hg, hb = _rgb(hue, 0.9, 1.0)
+        for i, e in energy.items():
+            w = e ** 3                    # only the inside (e close to 1) turns white
+            _put(i, (int(hr * e * (1 - w) + 245 * w), int(hg * e * (1 - w) + 245 * w),
+                     int(hb * e * (1 - w) + 255 * w)), e)
+        # d) stream particles, added on top (a particle lights the nearest LED)
         for p in parts:
             i = int(round(p[1] / sp)) * nx + int(round(p[0] / sp))
             if 0 <= i < nx * nz:
-                spark[i] = max(spark.get(i, 0.0), p[4])
+                life = p[4]
+                _put(i, _rgb(p[5], 0.75, life), life)
 
-        # 3) colours of the lit LEDs only (everything else stays "off")
-        base = _hsv(hue, 1.0, 1.0)
-        br, bg, bb = base.R, base.G, base.B
         lit = rg.PointCloud()
-        lit_idx = set(energy) | set(spark)
-        for i in lit_idx:
-            e = energy.get(i, 0.0)
-            s_ = spark.get(i, 0.0)
-            r = min(int(18 + (br - 18) * e + 255 * s_), 255)
-            g = min(int(18 + (bg - 18) * e + 255 * s_), 255)
-            b = min(int(22 + (bb - 22) * e + 255 * s_), 255)
-            lit.Add(pts[i], System.Drawing.Color.FromArgb(r, g, b))
+        for i, c in cols.items():
+            lit.Add(pts[i], System.Drawing.Color.FromArgb(c[0], c[1], c[2]))
 
         # keep for drawing
         self.W, self.H = W, H
@@ -347,8 +428,14 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
         self.box = rg.BoundingBox(rg.Point3d(-0.2, -0.2, -0.2), rg.Point3d(W + 0.2, 0.2, H + 0.2))
         self.dot = max(3, int(sp * 70))
 
+        # share this frame with the Lux Map component (lux_map/lux_map_component.py).
+        # Only the LEDs that are on are copied, so this stays cheap.
+        sc.sticky["luxmap_frame"] = {
+            "nx": nx, "nz": nz, "W": W, "H": H,
+            "cols": cols, "bright": bright, "t": now}
+
         info = "LEDs: %d x %d = %d | lit: %d | particles: %d | body: %s" % (
-            nx, nz, nx * nz, len(lit_idx), len(parts), source)
+            nx, nz, nx * nz, len(cols), len(parts), source)
 
         # 4) keep animating: ask Grasshopper for another solution in ~20 ms
         if run:
@@ -362,15 +449,56 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
             return info + " | pause (run = False) to output points", None, None
 
         off = System.Drawing.Color.FromArgb(18, 18, 22)
-        cols = [off] * (nx * nz)
-        for i in lit_idx:
-            e = energy.get(i, 0.0)
-            s_ = spark.get(i, 0.0)
-            cols[i] = System.Drawing.Color.FromArgb(
-                min(int(18 + (br - 18) * e + 255 * s_), 255),
-                min(int(18 + (bg - 18) * e + 255 * s_), 255),
-                min(int(22 + (bb - 22) * e + 255 * s_), 255))
-        return info, pts, cols
+        out_cols = [off] * (nx * nz)
+        for i, c in cols.items():
+            out_cols[i] = System.Drawing.Color.FromArgb(c[0], c[1], c[2])
+        return info, pts, out_cols
+
+    # ------------------------------------------- picture from led_show.py
+    def _show_led_picture(self, led, W, H, st, now, run, source):
+        import base64
+        gw, gh = int(led["w"]), int(led["h"])
+        raw = base64.b64decode(led["rgb"])            # RGB bytes, bottom row first
+        spx, spz = W / (gw - 1.0), H / (gh - 1.0)
+        key = ("show", gw, gh, W, H)
+        if st.get("show_key") != key:
+            st["show_key"] = key
+            st["show_pts"] = [rg.Point3d(ix * spx, 0, iz * spz) for iz in range(gh) for ix in range(gw)]
+            oc = rg.PointCloud()
+            oc.AddRange(st["show_pts"])
+            st["show_off"] = oc
+        pts = st["show_pts"]
+        cols, bright = {}, {}
+        lit = rg.PointCloud()
+        for i in range(gw * gh):
+            r, g, b = raw[3 * i], raw[3 * i + 1], raw[3 * i + 2]
+            m = max(r, g, b)
+            if m > 14:                                 # LED is on
+                cols[i] = (r, g, b)
+                bright[i] = m / 255.0
+                lit.Add(pts[i], System.Drawing.Color.FromArgb(r, g, b))
+        self.W, self.H = W, H
+        self.off_cloud = st["show_off"]
+        self.lit = lit
+        self.box = rg.BoundingBox(rg.Point3d(-0.2, -0.2, -0.2), rg.Point3d(W + 0.2, 0.2, H + 0.2))
+        self.dot = max(3, int(min(spx, spz) * 70))
+        sc.sticky["luxmap_frame"] = {"nx": gw, "nz": gh, "W": W, "H": H,
+                                     "cols": cols, "bright": bright, "t": now}
+        info = "LEDs: %d x %d = %d | lit: %d | HIGH QUALITY picture from led_show.py | body: %s" % (
+            gw, gh, gw * gh, len(cols), source)
+        if run:
+            comp = ghenv.Component
+            doc = comp.OnPingDocument()
+            if doc is not None:
+                def _again(d):
+                    comp.ExpireSolution(False)
+                doc.ScheduleSolution(20, Grasshopper.Kernel.GH_Document.GH_ScheduleDelegate(_again))
+            return info + " | pause (run = False) to output points", None, None
+        off = System.Drawing.Color.FromArgb(18, 18, 22)
+        out_cols = [off] * (gw * gh)
+        for i, c in cols.items():
+            out_cols[i] = System.Drawing.Color.FromArgb(c[0], c[1], c[2])
+        return info, pts, out_cols
 
     # ------------------------------------------------------------- drawing
     def get_ClippingBox(self):

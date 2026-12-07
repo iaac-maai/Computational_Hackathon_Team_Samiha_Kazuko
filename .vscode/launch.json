@@ -2,6 +2,23 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "LED SHOW (webcam, high quality) -> screen + Rhino",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/led_wall/webcam/led_show.py",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "LED SHOW (dancing figure, no camera)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/led_wall/webcam/led_show.py",
+      "args": ["--fake"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
       "name": "Webcam -> LED wall",
       "type": "debugpy",
       "request": "launch",
