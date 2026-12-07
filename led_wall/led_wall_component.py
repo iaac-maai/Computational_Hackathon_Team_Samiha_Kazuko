@@ -1,4 +1,4 @@
-# LED Wall simulator - Grasshopper Python 3 Script component (Rhino 8).
+# Lux Map Simulator - LED Wall component - Grasshopper Python 3 Script component (Rhino 8).
 #
 # A grid of LEDs on a vertical wall (XZ plane, look at it in the Front view).
 # A moving "body" lights up the LEDs it covers, makes a soft glow around it,
