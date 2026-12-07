@@ -19,4 +19,4 @@ https://claude.ai/artifact/9dFAettAkegx5f3B31bTi5
 9. Next steps
 10. Thank you + GitHub link
 
-Placeholders to fill: `[Video goes here]`, `[GitHub repo link]`.
+Placeholder to fill: `[Video goes here]`.
