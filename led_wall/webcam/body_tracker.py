@@ -8,8 +8,10 @@ What is sent (one small JSON message per frame):
   people  one list of 33 body landmarks [x, y, visibility] per person, x and y
           from 0 to 1 (x = 0 left edge of the picture, y = 0 top)
   pts     the first person's landmarks (same as people[0], for older versions)
-  mask    all silhouettes together as a low-resolution grid of "0"/"1" characters
-          (w x h cells, row by row from the top)
+  mask    all silhouettes together as a grid of digits "0".."9" (w x h cells, row by
+          row from the top): "0" = no body, "9" = surely body, the digits between
+          are the soft edge, so Grasshopper can draw a smooth outline.
+          ("levels": 9 says so; takes recorded before have only "0"/"1", levels 1.)
 
 Run it from VS Code (Run > Run Without Debugging) or in a terminal:
   .venv\\Scripts\\python.exe led_wall\\webcam\\body_tracker.py
@@ -34,7 +36,8 @@ import time
 from pathlib import Path
 
 HOST, PORT = "127.0.0.1", 6000
-MASK_W, MASK_H = 64, 36          # silhouette grid sent to Grasshopper
+MASK_W, MASK_H = 160, 90         # silhouette grid sent to Grasshopper (was 64 x 36 before 8 Dec)
+MASK_LEVELS = 9                  # mask digits 0..9 (soft edge); old takes use 0/1
 MODEL = Path(__file__).parent / "models" / "pose_landmarker_lite.task"
 WINDOW = "Body tracker -> Grasshopper"   # title of the camera window
 
@@ -84,7 +87,8 @@ recorder = Recorder()
 
 def send(sock, people, mask_str):
     msg = {"pts": people[0] if people else [], "people": people,
-           "mask": {"w": MASK_W, "h": MASK_H, "data": mask_str}, "t": time.time()}
+           "mask": {"w": MASK_W, "h": MASK_H, "levels": MASK_LEVELS, "data": mask_str},
+           "t": time.time()}
     sock.sendto(json.dumps(msg, separators=(",", ":")).encode("utf-8"), (HOST, PORT))
     recorder.write(msg)
 
@@ -154,7 +158,7 @@ def run_fake(sock, n_people):
                     if dx * dx + dy * dy < 0.012:
                         inside = True
                         break
-                row.append("1" if inside else "0")
+                row.append("9" if inside else "0")
             rows.append("".join(row))
         people = [[[cx, cy, 1.0]] * 33 for cx, cy in centres]
         send(sock, people, "".join(rows))
@@ -219,7 +223,7 @@ def run_camera(sock, cam_index, show, n_people):
                 for extra in result.segmentation_masks[1:]:
                     m = np.maximum(m, extra.numpy_view().squeeze())
                 small = cv2.resize(m, (MASK_W, MASK_H), interpolation=cv2.INTER_AREA)
-                mask_str = "".join("1" if v > 0.5 else "0" for v in small.flatten())
+                mask_str = "".join(str(int(v * MASK_LEVELS + 0.5)) for v in np.clip(small, 0.0, 1.0).flatten())
                 if show:
                     tint = np.zeros_like(frame)
                     tint[:, :, 0] = 255

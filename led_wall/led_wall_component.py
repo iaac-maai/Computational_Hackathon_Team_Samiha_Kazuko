@@ -48,6 +48,7 @@ STAR_LEVEL = 1.0         # bokeh bubble brightness (0..1)
 STAR_BIG = 0.5           # share of bokeh dots that are a soft "+" of 5 LEDs
 GLINT_SHARE = 0.45       # share of bubbles that flash ("shine") once before they fade away
 GLINT_TIME = 0.6         # how long a flash lasts (s)
+MASK_LO, MASK_HI = 0.2, 0.6   # webcam outline: LEDs fade in between these mask values
 BAND_Z = 0.17            # height of the blue light band's centre (share of the wall height)
 FLOOR_HEIGHT = 0.35      # thickness of the blue light band's soft glow (m, 0 = no band)
 FLOOR_LEVEL = 1.0        # brightness of the blue light band
@@ -618,7 +619,7 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
         if cam is not None:
             segs = webcam_segs(cam, W, H)
             m = cam.get("mask") or {}
-            if "1" in (m.get("data") or ""):
+            if (m.get("data") or "").strip("0"):       # any body in the picture?
                 mask = m
             source = "webcam"
         if not segs and mask is None:
@@ -691,38 +692,60 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
                     if v > energy.get(row + ix, 0.0):
                         energy[row + ix] = v
 
-        # 1b) webcam silhouette: light every LED that falls inside your outline
+        # 1b) webcam silhouette: light every LED that falls inside your outline.
+        #     The mask is a coarse grid (64 x 36 in old takes, 160 x 90 now), so every
+        #     LED blends the 4 nearest grid cells (bilinear) instead of copying one cell:
+        #     the outline becomes smooth instead of a staircase, and the edge fades softly.
+        #     New masks are digits 0..9 ("levels": 9), old takes only 0/1 (levels 1).
         edge_cells = []
         if mask is not None:
             mw, mh, md = int(mask["w"]), int(mask["h"]), mask["data"]
-            col_of = [min(int(ix * sp / W * mw), mw - 1) for ix in range(nx)]
+            lv = float(mask.get("levels") or 1)
+            mv = [(ord(c) - 48) / lv for c in md]                  # 0..1 per grid cell
+            row_has = [any(mv[j * mw:(j + 1) * mw]) for j in range(mh)]
+            # for every LED column: the two grid columns around it and the blend weight
+            cols = []
+            for ix in range(nx):
+                f = min(max(ix * sp / W * mw - 0.5, 0.0), mw - 1.0)
+                i0 = int(f)
+                cols.append((i0, min(i0 + 1, mw - 1), f - i0))
             for iz in range(nz):
-                j = min(int((1 - iz * sp / H) * mh), mh - 1)
-                mrow = md[j * mw:(j + 1) * mw]
-                if "1" not in mrow:
+                f = min(max((1 - iz * sp / H) * mh - 0.5, 0.0), mh - 1.0)
+                j0 = int(f)
+                j1 = min(j0 + 1, mh - 1)
+                if not (row_has[j0] or row_has[j1]):
                     continue
+                wy = f - j0
+                ra, rb = mv[j0 * mw:(j0 + 1) * mw], mv[j1 * mw:(j1 + 1) * mw]
+                rv = [a + (b - a) * wy for a, b in zip(ra, rb)]
+                vals = [rv[i0] + (rv[i1] - rv[i0]) * wx for i0, i1, wx in cols]
                 row = iz * nx
                 # 3D look: every horizontal run of body LEDs is shaded like a round tube
                 ix = 0
                 while ix < nx:
-                    if mrow[col_of[ix]] != "1":
+                    if vals[ix] <= MASK_LO:
                         ix += 1
                         continue
                     start = ix
-                    while ix < nx and mrow[col_of[ix]] == "1":
+                    while ix < nx and vals[ix] > MASK_LO:
                         ix += 1
                     n = ix - start
                     for k in range(n):
                         u = (2.0 * k + 1.0) / n - 1.0                     # -1 left edge .. 1 right edge
                         lam = u * LIGHT[0] + math.sqrt(max(0.0, 1.0 - u * u)) * LIGHT[2] + 0.2 * LIGHT[1]
-                        energy[row + start + k] = SHADE_MIN + (1.0 - SHADE_MIN) * min(1.0, max(0.0, lam))
-            # outline cells (a "1" next to a "0") are where sparkles are born
+                        a = min(1.0, (vals[start + k] - MASK_LO) / (MASK_HI - MASK_LO))
+                        a = a * a * (3.0 - 2.0 * a)                       # soft edge (smoothstep)
+                        energy[row + start + k] = a * (SHADE_MIN + (1.0 - SHADE_MIN) * min(1.0, max(0.0, lam)))
+            # outline cells (body next to no body) are where sparkles are born
             for j in range(mh):
+                if not row_has[j]:
+                    continue
                 for i in range(mw):
-                    if md[j * mw + i] == "1" and (
+                    k = j * mw + i
+                    if mv[k] >= 0.5 and (
                             i in (0, mw - 1) or j in (0, mh - 1) or
-                            md[j * mw + i - 1] == "0" or md[j * mw + i + 1] == "0" or
-                            md[(j - 1) * mw + i] == "0" or md[(j + 1) * mw + i] == "0"):
+                            mv[k - 1] < 0.5 or mv[k + 1] < 0.5 or
+                            mv[k - mw] < 0.5 or mv[k + mw] < 0.5):
                         edge_cells.append(((i + 0.5) / mw * W, (1 - (j + 0.5) / mh) * H))
 
         tm.append(time.perf_counter())
