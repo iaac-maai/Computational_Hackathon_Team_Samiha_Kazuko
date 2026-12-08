@@ -18,7 +18,98 @@ looks, and where its light goes, before it is switched on.
 
 ![Lux Map: a recorded take on the LED facade of the 3D street](media/screenshot_demo.png)
 
-Demo video: [media/led_wall_demo.mp4](media/led_wall_demo.mp4) (19 s, dancer mode + slider changes)
+## Video of the tool in use
+
+[![Live LED show: two people in front of the webcam drive the LED wall](presentation/pitch/web/assets/video/our_demo.jpg)](presentation/pitch/web/assets/video/our_demo.mp4)
+
+Click the picture to play. More videos:
+
+| Video | What you see |
+|---|---|
+| [Live LED show](presentation/pitch/web/assets/video/our_demo.mp4) | two people in front of the webcam; their bodies become the light show |
+| [LED wall close-up](presentation/pitch/web/assets/video/our_led.mp4) | the same show as single LED dots on the wall |
+| [Lux Map on the street](presentation/pitch/web/assets/video/street_night.mp4) | the show on a Barcelona facade at night, windows coloured green / yellow / red |
+| [Grasshopper demo](media/led_wall_demo.mp4) | the LED Wall in Rhino: dancer mode and slider changes (19 s) |
+
+## Objectives and goals
+
+**Problem.** Every Christmas, Barcelona's streets fill with LED lights and moving LED
+facades. In dense neighbourhoods (Eixample, Gràcia, the Gothic Quarter) the streets are
+narrow, so bedroom windows are only a few metres from the lights. These installations
+are designed as a show and judged in 2D renders; their impact on the neighbours (light
+entering homes, glare, light pollution, energy use) is checked late, by specialists, or
+only after they are switched on. Designers working in Rhino have no quick way to test it
+while they are still designing.
+
+**Goal.** A simple design tool inside Rhino / Grasshopper that lets a designer:
+
+1. set the **wall size** and **LED spacing** and see the real LED count;
+2. see how a **moving body** reads on that LED grid (silhouette, glow, trail, sparkles);
+3. try **colour and effect settings** with sliders, in real time;
+4. test it **with real people** through a normal laptop webcam, and record and replay takes;
+5. place the LEDs on a **3D street facade** and see how much light (lux) reaches each
+   **neighbour's window**, against a limit (10 lux in the evening, 2 lux after curfew),
+   plus the power used;
+6. export the LED points and colours for baking, drawings or a later hardware step.
+
+**Users.** Architects, lighting and media-facade designers, city teams planning festive
+lighting, interaction design students, exhibition and stage designers.
+
+## System architecture
+
+```
+ Webcam ──► body_tracker.py  (Python, OpenCV, MediaPipe)
+            • pose landmarks + body segmentation, up to 4 people
+            • 160 × 90 silhouette mask, ~30 messages/s
+            • R = record a take (.jsonl), --replay = play it back
+                    │
+                    │  UDP 127.0.0.1:6000, JSON
+                    ▼
+ ┌─────────────────────────────────────────────────────────────┐
+ │ Grasshopper (Rhino 8)                                        │
+ │                                                              │
+ │  sliders / toggles / curves                                  │
+ │        │                                                     │
+ │        ▼                                                     │
+ │  LED Wall component (led_wall_component.py)                  │
+ │   1. LED grid from wall size and spacing                     │
+ │   2. body source: webcam │ Rhino curves │ built-in dancer    │
+ │   3. brightness of each LED from the distance to the body    │
+ │   4. trail, particles, bubbles, light band                   │
+ │   5. draw the wall in the viewport                           │
+ │   6. share the frame with the Lux Map                        │
+ │        │                                                     │
+ │        ▼                                                     │
+ │  Lux Map component (lux_map_component.py)                    │
+ │   1. map the LED grid onto the 3D facade (flat or curved)    │
+ │   2. light at each window:                                   │
+ │      E += cd × brightness × cosθ_LED × cosθ_window / d²      │
+ │   3. windows green (< 70 % of limit) / yellow / red          │
+ │   4. report: windows over the limit, brightest window, power │
+ │        ▲                                                     │
+ │  street.3dm layers "LED Facade" and "Windows"                │
+ └─────────────────────────────────────────────────────────────┘
+
+ led_show.py: high quality full screen show for the projector, sends the
+ same picture to Grasshopper so the Lux Map measures what people see.
+```
+
+Full details (parameters, message format, algorithm per frame):
+[docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
+
+## Limits
+
+| Limit | Why / effect |
+|---|---|
+| **Look only, not hardware** | Simulates appearance; no LED driver, wiring or real brightness in nits. |
+| **Lux is an estimate** | Point-source model: no reflections, no blocking by other buildings, and the light of one LED (`cd`) is a guess. For early design only, not a certified lighting study. |
+| **Speed** | Pure Python in Grasshopper: about 4,000–6,000 LEDs at 15–20 fps. Very small spacing, many lit LEDs or many windows slow it down. |
+| **2D body** | The body is projected flat onto the wall; depth and distance to the wall are ignored. |
+| **Stretching** | The camera picture is stretched to the wall's proportions. |
+| **Lighting & camera** | Tracking needs a well-lit room and the full body in the picture; a plain background helps. |
+| **One listener** | Only one LED Wall component can listen on UDP port 6000 at a time. |
+| **Flat LED wall** | The LED Wall itself is a flat rectangle; the Lux Map maps it onto a facade surface. |
+| **Outputs only when paused** | To keep the animation fast, LED points and colours are output only when `run = False`. |
 
 ## What it does
 
