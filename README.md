@@ -6,12 +6,7 @@
 
 *Mapping where every lux goes.*
 
-**Presentation:** [samihaabedanur.github.io/Computational_Hackathon_Team_Samiha_Kazuko/presentation/pitch/web/](https://samihaabedanur.github.io/Computational_Hackathon_Team_Samiha_Kazuko/presentation/pitch/web/#2)
-
-Every Christmas, Barcelona's narrow streets fill with LED lights and LED facades
-just a few metres from people's bedroom windows. They are designed as a show, in
-2D renders; how much light reaches the neighbours, and how much energy it uses,
-is checked late or not at all.
+**Presentation:** [open the web presentation](https://samihaabedanur.github.io/Computational_Hackathon_Team_Samiha_Kazuko/presentation/pitch/web/)
 
 **Lux Map Simulator** is a Rhino 8 + Grasshopper tool to design interactive LED
 lighting that reacts to a moving body (a built-in dancer, your own Rhino curves,
@@ -24,11 +19,10 @@ looks, and where its light goes, before it is switched on.
 
 [![Live LED show: two people in front of the webcam drive the LED wall](presentation/pitch/web/assets/video/our_demo.jpg)](presentation/pitch/web/assets/video/our_demo.mp4)
 
-Click the picture to play. More videos:
+Click the picture to play: two people in front of the webcam become the light show. More videos:
 
 | Video | What you see |
 |---|---|
-| [Live LED show](presentation/pitch/web/assets/video/our_demo.mp4) | two people in front of the webcam; their bodies become the light show |
 | [LED wall close-up](presentation/pitch/web/assets/video/our_led.mp4) | the same show as single LED dots on the wall |
 | [Lux Map on the street](presentation/pitch/web/assets/video/street_night.mp4) | the show on a Barcelona facade at night, windows coloured green / yellow / red |
 | [Grasshopper demo](media/led_wall_demo.mp4) | the LED Wall in Rhino: dancer mode and slider changes (19 s) |
@@ -112,22 +106,6 @@ Full details (parameters, message format, algorithm per frame):
 | **One listener** | Only one LED Wall component can listen on UDP port 6000 at a time. |
 | **Flat LED wall** | The LED Wall itself is a flat rectangle; the Lux Map maps it onto a facade surface. |
 | **Outputs only when paused** | To keep the animation fast, LED points and colours are output only when `run = False`. |
-
-## What it does
-
-- **LED Wall:** set the wall size and LED spacing, see the LED count. A moving body
-  becomes a glowing glitter silhouette with coloured particle streams, bubbles and a
-  light band. Sliders for colour, glow, sparkle and trail, live in the viewport.
-- **Three ways to move the light:** the built-in ballet dancer, your own Rhino curves,
-  or your body through the webcam (`body_tracker.py`, MediaPipe Pose, smooth
-  160 x 90 silhouette, up to 4 people).
-- **Record and replay:** press **R** in the webcam window to record a dance ("take"),
-  then replay it to the wall as often as you like, no camera needed.
-- **Live LED show:** `led_show.py` draws a high quality show full screen for the
-  projector and sends the same picture to Grasshopper.
-- **Lux Map:** the animation goes onto a facade in a 3D Barcelona street, and the tool
-  estimates the light (lux) at each neighbour's window: green = OK, yellow = close to
-  the limit (10 lux), red = too bright. Plus LED power in W.
 
 ## Quick start
 
