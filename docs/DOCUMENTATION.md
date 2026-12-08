@@ -6,8 +6,8 @@ A Rhino 8 + Grasshopper tool to design and test **interactive LED lighting**, su
 Barcelona's Christmas lights and LED facades, that reacts to a person's movement. You can drive it with a built-in dancer, with your own
 curves drawn in Rhino, or live with your own body through a webcam.
 
-> Draft for the IAAC Computational Design hackathon, December 2026.
-> Team: Kazuko Nakao, Samiha Abeda.
+> IAAC Computational Design hackathon, December 2026.
+> Team: Samiha Abeda Nur, Kazuko Nakao, Daria Basha.
 
 ---
 
@@ -131,7 +131,7 @@ festive lighting, interaction design students, exhibition and stage designers.
 | Body tracker | `led_wall/webcam/body_tracker.py` | Webcam (asks for 1280×720, the wider view) → MediaPipe → UDP. Tracks up to 2 people (`--people 1`–`4`). `--fake` sends test bodies without a camera. Camera window: resizable, **F** = full screen, **Q** = stop; an orange "Step back" message appears when a head or both feet are out of the picture. **R** = record a take: every message sent is also written to `led_wall/webcam/recordings/take_<date>_<time>.jsonl` (one JSON line per frame, plus `"dt"` = seconds since the start). `--replay [FILE]` sends a take (default: the newest) with its original timing, looping until Ctrl+C (`--once` = once); `--record` starts recording right away. |
 | Pose model | `led_wall/webcam/models/pose_landmarker_lite.task` | Google MediaPipe "lite" pose model (~5.8 MB). |
 | Lux Map component | `lux_map/lux_map_component.py` | Same code as inside the Lux Map component: LEDs on the 3D facade, light at each window. |
-| Barcelona street | `lux_map/street.3dm` | Rhino model by Samiha: layer `LED Facade` (the LED surface) and layer `Windows` (28 neighbours' windows). |
+| Barcelona street | `lux_map/street.3dm` | Rhino model: layer `LED Facade` (the LED surface) and layer `Windows` (28 neighbours' windows). |
 | VS Code setup | `.vscode/launch.json` | Two run buttons: *Webcam -> LED wall*, *Fake body (no camera) -> LED wall*. |
 
 ### Message format (UDP, JSON)
@@ -252,11 +252,10 @@ model page into `led_wall/webcam/models/`.
 **Lux Map Simulator** (*Mapping where every lux goes*). The LED animation is placed on a
 building facade in a 3D **Barcelona street**, and the tool estimates how much light reaches
 each **neighbour's window** across the street. Topic: Christmas lights in Barcelona's narrow
-streets. Built by Samiha on 7 Dec 2026.
+streets.
 
 **How to open:** Rhino 8 → open `lux_map/street.3dm` first → `Grasshopper` → open
 `led_wall/LED_Wall.gh`. Maximise the **Perspective** view, `ZE`.
-Step-by-step guide and tests: [FOR_KAZUKO.md](FOR_KAZUKO.md).
 The preview of the two Geometry Pipelines is turned off (since 7 Dec), so their red
 Grasshopper preview does not cover the green / yellow / red windows.
 

@@ -1,6 +1,10 @@
-# Lux Map Simulator
+# Computational_Hackathon_Team_Samiha_Kazuko_Daria
+
+## Lux Map Simulator
 
 *Mapping where every lux goes.*
+
+**Presentation:** [samihaabedanur.github.io/Computational_Hackathon_Team_Samiha_Kazuko/presentation/pitch/web/](https://samihaabedanur.github.io/Computational_Hackathon_Team_Samiha_Kazuko/presentation/pitch/web/#2)
 
 Every Christmas, Barcelona's narrow streets fill with LED lights and LED facades
 just a few metres from people's bedroom windows. They are designed as a show, in
@@ -11,10 +15,6 @@ is checked late or not at all.
 lighting that reacts to a moving body (a built-in dancer, your own Rhino curves,
 or *you*, live through a webcam with MediaPipe), so designers can test how it
 looks, and where its light goes, before it is switched on.
-
-> **Status (8 Dec 2026):** everything works: the LED Wall component, live webcam
-> tracking (up to 4 people), recording and replaying takes, the high quality live
-> LED show, and the Lux Map on a 3D Barcelona street with lux at each neighbour's window.
 
 ![Lux Map: a recorded take on the LED facade of the 3D street](media/screenshot_demo.png)
 
@@ -27,7 +27,7 @@ Demo video: [media/led_wall_demo.mp4](media/led_wall_demo.mp4) (19 s, dancer mod
   light band. Sliders for colour, glow, sparkle and trail, live in the viewport.
 - **Three ways to move the light:** the built-in ballet dancer, your own Rhino curves,
   or your body through the webcam (`body_tracker.py`, MediaPipe Pose, smooth
-  160 x 90 silhouette).
+  160 x 90 silhouette, up to 4 people).
 - **Record and replay:** press **R** in the webcam window to record a dance ("take"),
   then replay it to the wall as often as you like, no camera needed.
 - **Live LED show:** `led_show.py` draws a high quality show full screen for the
@@ -70,20 +70,21 @@ py -3.14 -m venv .venv
 ## Repository
 
 ```
+index.html                     redirects to the web presentation (GitHub Pages)
 LED_SHOW.bat                   double-click: live LED show (webcam, full screen)
 led_wall/
   LED_Wall.gh                  Grasshopper definition (LED Wall + Lux Map components)
-  LED_Wall_github.gh           Samiha's version, kept from the 8 Dec merge
   led_wall_component.py        code of the LED Wall component
   README.md                    user guide (sliders, webcam, recording, architecture)
   webcam/body_tracker.py       webcam → MediaPipe → UDP → Grasshopper; records/replays takes
   webcam/led_show.py           high quality live show (screen + Grasshopper)
+  webcam/video_to_led_dots.py  turns a video into an LED dot video
+  webcam/video_to_show.py      turns a video into an LED show video
   webcam/recordings/           recorded takes (.jsonl)
-  webcam/models/               MediaPipe pose model
+  webcam/models/               MediaPipe pose and segmentation models
 lux_map/
   START_HERE.txt               short "open and play" guide
   street.3dm                   Barcelona street (layers "LED Facade" and "Windows")
-  street_github.3dm            Samiha's version, kept from the 8 Dec merge
   lux_map_component.py         code of the Lux Map component
   make_street.py               builds the street (run in Rhino ScriptEditor)
   style_street.py              materials, garlands, people, named views
@@ -91,10 +92,13 @@ lux_map/
   capture_views.py             saves 1920 x 1080 pictures of the named views
 docs/
   DOCUMENTATION.md             full documentation (objectives, architecture, limits)
-  LIVE_SHOW.md                 how to run the live show for the presentation
-  WORK_PLAN.md                 team work plan
-  FOR_KAZUKO.md, FOR_SAMIHA.md step-by-step guides per person
-presentation/                  slide sources and outline
+  LIVE_SHOW.md                 how to run the live show
+presentation/
+  README.md                    how the presentation is built and opened
+  pitch/web/                   the web presentation (open index.html)
+  pitch/LuxMap_Pitch.pptx      PowerPoint version
+  pitch/make_*.py              scripts that build the videos, PowerPoint and single HTML
+  pitch/media/                 source pictures and videos for the presentation
 media/                         screenshots, Lux Map tests and demo video
 .vscode/launch.json            VS Code run buttons
 ```
@@ -105,13 +109,16 @@ media/                         screenshots, Lux Map tests and demo video
   architecture, message format, limits, troubleshooting and future work.
 - [led_wall/README.md](led_wall/README.md): LED Wall user guide, webcam and recording.
 - [docs/LIVE_SHOW.md](docs/LIVE_SHOW.md): the live show, keys and troubleshooting.
+- [presentation/README.md](presentation/README.md): the pitch presentation.
 
-## Contributors
+## Team
 
-- Kazuko Nakao ([@TKn0312](https://github.com/TKn0312))
-- Samiha Abeda Nur ([@samihaabedanur](https://github.com/samihaabedanur))
+- Samiha Abeda Nur
+- Kazuko Nakao
+- Daria Basha
 
 ## Credits
 
 IAAC Computational Design hackathon, December 2026.
 Uses Google MediaPipe (Apache 2.0), OpenCV and NumPy.
+License: MIT (see [LICENSE](LICENSE)).

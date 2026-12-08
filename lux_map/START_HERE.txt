@@ -1,7 +1,7 @@
 LUX MAP SIMULATOR - Mapping where every lux goes
 ================================================
 
-Hi Kazuko! The coding and the 3D street are DONE and working.
+The coding and the 3D street are done and working.
 You don't need to build anything. Just open and play:
 
 1. Open Rhino 8  ->  File > Open  ->  lux_map\street.3dm      (ALWAYS FIRST)
@@ -23,5 +23,5 @@ Webcam (optional): needs Python and the packages in requirements.txt.
   LED Wall: webcam = True, then run led_wall\webcam\body_tracker.py
   (VS Code: Run and Debug > "Webcam -> LED wall").
 
-Presentation: Samiha will send you the link.
-GitHub: github.com/samihaabedanur/Computational_Hackathon_Team_Samiha_Kazuko
+Presentation: samihaabedanur.github.io/Computational_Hackathon_Team_Samiha_Kazuko/presentation/pitch/web/
+GitHub: github.com/iaac-maai/Computational_Hackathon_Team_Samiha_Kazuko
