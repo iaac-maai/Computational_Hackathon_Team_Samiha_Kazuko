@@ -1,0 +1,428 @@
+{
+  "title": "Lux Map Simulator – Pitch",
+  "settings": {
+    "transitionMs": 1100,
+    "revealMs": 900,
+    "revealDelayMs": 700,
+    "revealStaggerMs": 220,
+    "cameraMs": 2200,
+    "cameraStep": 380,
+    "cameraSway": 6,
+    "ease": "cubic-bezier(.2,.7,.2,1)",
+    "galleryCards": 30,
+    "gallery": [
+      "concept_swirl",
+      "lucerne_street",
+      "copenhagen_house",
+      "patchogue",
+      "clip_floral",
+      "clip_melbourne",
+      "copenhagen_greenhouse",
+      "clip_grid",
+      "lucerne_baslertor",
+      "our_led"
+    ]
+  },
+  "slides": [
+    {
+      "layout": "hero",
+      "bg": "concept_swirl",
+      "shade": "bottom",
+      "time": "0:00",
+      "seconds": 20,
+      "eyebrow": "IAAC Computational Design Hackathon · Barcelona 2026",
+      "lines": [
+        "Lux Map",
+        "Simulator"
+      ],
+      "tagline": "Mapping where every lux goes",
+      "names": "Samiha Abeda Nur · Kazuko Nakao · Daria Basha",
+      "notes": "Welcome. Our project is the Lux Map Simulator: mapping where every lux goes. We look at the beautiful light shows that celebrate our cities – and at the people who live behind the walls they light up."
+    },
+    {
+      "layout": "tiles",
+      "bg": "lucerne_street",
+      "shade": "full",
+      "time": "0:20",
+      "seconds": 30,
+      "eyebrow": "Light as celebration",
+      "title": "Projections turn old facades into\nan icon of the city’s celebration",
+      "tiles": [
+        {
+          "video": "lucerne_street",
+          "place": "Lucerne, Switzerland",
+          "fest": "Lilu Lichtfestival Luzern"
+        },
+        {
+          "video": "copenhagen_house",
+          "place": "Copenhagen, Denmark",
+          "fest": "Copenhagen Light Festival"
+        },
+        {
+          "video": "patchogue",
+          "place": "Patchogue, New York",
+          "fest": "Holiday light projection"
+        }
+      ],
+      "notes": "All over the world, cities celebrate with light. (click) In Lucerne, the Lilu light festival paints whole streets. (click) In Copenhagen, the Light Festival turns warehouses into canvases. (click) Even a small-town bank in Patchogue becomes a landmark for the holidays. Light makes buildings beautiful and brings people together."
+    },
+    {
+      "layout": "rows",
+      "bg": "clip_melbourne",
+      "shade": "left",
+      "time": "0:50",
+      "seconds": 25,
+      "eyebrow": "Festivals of light",
+      "title": "Every winter,\ncities switch on the show",
+      "rows": [
+        {
+          "place": "Barcelona",
+          "fest": "Christmas lights",
+          "when": "Nov – Jan"
+        },
+        {
+          "place": "Barcelona",
+          "fest": "Llum BCN",
+          "when": "February"
+        },
+        {
+          "place": "Lyon",
+          "fest": "Fête des Lumières",
+          "when": "December"
+        },
+        {
+          "place": "Lucerne",
+          "fest": "Lilu Lichtfestival",
+          "when": "January"
+        },
+        {
+          "place": "Copenhagen",
+          "fest": "Light Festival",
+          "when": "February"
+        }
+      ],
+      "notes": "Barcelona has its Christmas lights from November to January, and the Llum BCN festival in February. Lyon has the Fête des Lumières, Lucerne the Lilu light festival, Copenhagen its Light Festival. Behind every one of these walls, people live, sleep and wake up early."
+    },
+    {
+      "layout": "statement",
+      "bg": "lucerne_baslertor",
+      "shade": "left",
+      "eyeColor": "pink",
+      "time": "1:15",
+      "seconds": 25,
+      "eyebrow": "The problem",
+      "title": "But the light doesn’t stop at the facade.",
+      "sub": "It goes through the glass, past the curtains and into bedrooms – often until midnight and beyond.",
+      "notes": "But here is the other side. Look at these windows: the projection doesn’t stop at the wall. (click) It shines through the glass, past the curtains, into living rooms and bedrooms – often until midnight, sometimes after the people inside have switched their own lights off."
+    },
+    {
+      "layout": "cards",
+      "bg": "clip_grid",
+      "shade": "full",
+      "eyeColor": "pink",
+      "time": "1:40",
+      "seconds": 35,
+      "eyebrow": "Who is kept awake",
+      "title": "Light at night tells the body\nit is still day",
+      "sub": "Even dim light through a window lowers melatonin, the hormone that makes us sleep. Some neighbours feel it much more than others.",
+      "cards": [
+        {
+          "title": "Older people",
+          "text": "Sleep is lighter and breaks easily. A bright room at 1:00 can mean no more sleep that night.",
+          "color": "var(--cyan)"
+        },
+        {
+          "title": "Babies and children",
+          "text": "They go to bed hours before the show ends, and need a dark room to fall and stay asleep.",
+          "color": "var(--pink)"
+        },
+        {
+          "title": "Early and night workers",
+          "text": "Nurses, bakers, cleaners: people who must sleep while the street is still celebrating.",
+          "color": "var(--gold)"
+        }
+      ],
+      "notes": "Why does it matter? Light at night tells our body it is still day: even dim light through a window lowers melatonin, the sleep hormone. (click) Older people sleep lightly and wake easily. (click) Babies and children go to bed hours before the show ends. (click) And many people – nurses, bakers, cleaners – must sleep while the street is still celebrating."
+    },
+    {
+      "layout": "chart",
+      "time": "2:15",
+      "seconds": 40,
+      "eyebrow": "How much light is comfortable?",
+      "title": "At a bedroom window:\n10 lux in the evening, 2 lux after the curfew",
+      "note": "Limits for light on a window: CIE 150 (obtrusive light), urban zone E3.",
+      "notes": "So how much light is comfortable? The international guidance, CIE 150, sets limits for light falling on a window. In an urban area: about 10 lux in the evening, and only 2 lux after the curfew around 23:00, when people sleep. (click) Now imagine a projection that puts 11 lux on a bedroom window until one in the morning. It is over the limit all evening – and more than five times over it after 23:00.",
+      "bg": "clip_grid",
+      "shade": "full"
+    },
+    {
+      "layout": "cards",
+      "bg": "concept_swirl",
+      "shade": "full",
+      "time": "2:55",
+      "seconds": 35,
+      "eyebrow": "What the numbers mean",
+      "title": "Lux is the light that lands on a surface",
+      "cards": [
+        {
+          "big": "0.3",
+          "title": "lux",
+          "text": "Full moon on a clear night",
+          "color": "var(--cyan)"
+        },
+        {
+          "big": "2",
+          "title": "lux",
+          "text": "Limit on a window after 23:00",
+          "color": "var(--ok)"
+        },
+        {
+          "big": "10",
+          "title": "lux",
+          "text": "Limit on a window in the evening; a lit street",
+          "color": "var(--gold)"
+        },
+        {
+          "big": "100",
+          "title": "lux",
+          "text": "A living room with the lights on",
+          "color": "var(--pink)"
+        }
+      ],
+      "formula": "lux ≈ cd ÷ distance²",
+      "formulaNote": "cd (candela) is the strength of one LED. Thousands of LEDs add up, so a whole facade can reach a window across the street.",
+      "notes": "A quick word on units. Lux is the light that lands on a surface. Moonlight is about 0.3 lux; the limit after 23:00 is 2; the evening limit is 10, about a lit street; a living room is around 100. (click) The light from one LED is measured in candela, and it falls with the square of the distance. One LED is weak from across the street – but a facade has thousands, and together they easily pass 10 lux."
+    },
+    {
+      "layout": "steps",
+      "bg": "our_led",
+      "shade": "full",
+      "time": "3:30",
+      "seconds": 35,
+      "eyebrow": "Our proposal",
+      "title": "An interactive projection that measures its own light",
+      "video": "our_led",
+      "steps": [
+        {
+          "n": "01",
+          "title": "Play",
+          "text": "Anyone steps in front of a camera and becomes the light show on the facade.",
+          "color": "var(--pink)"
+        },
+        {
+          "n": "02",
+          "title": "Measure",
+          "text": "Every frame, it calculates the lux reaching each neighbour’s window.",
+          "color": "var(--cyan)"
+        },
+        {
+          "n": "03",
+          "title": "Protect",
+          "text": "Designers and cities see which windows are over the limit – and fix it before it is built.",
+          "color": "var(--ok)"
+        }
+      ],
+      "notes": "Our answer is the Lux Map Simulator. (click) One: play. Anyone can step in front of a camera and become the light show on the facade. (click) Two: measure. Every frame, the tool calculates how many lux reach each neighbour’s window. (click) Three: protect. Designers and the city see which windows are over the limit, and fix the design before it is ever built."
+    },
+    {
+      "layout": "flow",
+      "time": "4:05",
+      "seconds": 35,
+      "eyebrow": "How it works",
+      "title": "From your body to the neighbour’s window",
+      "nodes": [
+        {
+          "title": "You move",
+          "text": "A webcam films you",
+          "color": "var(--pink)"
+        },
+        {
+          "title": "Body tracking",
+          "text": "MediaPipe finds your silhouette",
+          "color": "var(--pink)"
+        },
+        {
+          "title": "LED show",
+          "text": "Python draws the light and silk streams",
+          "color": "var(--cyan)"
+        },
+        {
+          "title": "3D facade",
+          "text": "Rhino + Grasshopper map it on the street",
+          "color": "var(--cyan)"
+        },
+        {
+          "title": "Lux per window",
+          "text": "Green, yellow or red – live",
+          "color": "var(--ok)"
+        }
+      ],
+      "foot": "About 30 times a second, every lit LED is added up at all 28 windows: <b>brightness × angle ÷ distance²</b>",
+      "notes": "How does it work? (click) You move, and a webcam films you. (click) MediaPipe body tracking finds your silhouette. (click) Our Python LED show turns it into light and silk streams. (click) Rhino and Grasshopper put that show on a 3D Barcelona street. (click) And about 30 times a second, every lit LED is added up at all 28 neighbour windows – brightness, angle and distance squared – and each window turns green, yellow or red.",
+      "bg": "concept_swirl",
+      "shade": "full"
+    },
+    {
+      "layout": "shot",
+      "bg": "clip_floral",
+      "shade": "full",
+      "time": "4:40",
+      "seconds": 30,
+      "eyebrow": "The 3D model · Rhino",
+      "title": "A Barcelona street, at night",
+      "image": "assets/img/rhino_street.jpg",
+      "alt": "Rhino view down the street: the LED facade with a figure and stars, garlands of warm bulbs across the street, lamps, trees and balconies",
+      "stats": [
+        {
+          "v": "20 × 12 m",
+          "l": "LED facade",
+          "color": "var(--pink)"
+        },
+        {
+          "v": "10 m",
+          "l": "across the street",
+          "color": "var(--cyan)"
+        },
+        {
+          "v": "28",
+          "l": "neighbour windows measured",
+          "color": "var(--ok)"
+        }
+      ],
+      "note": "Our show plays on the facade. Each neighbour window turns green, yellow or red with the light it receives, frame by frame.",
+      "notes": "Here is our model of a Barcelona street at night, with our own show playing on the facade. (click) A 20 by 12 metre LED facade. (click) Ten metres across the street, (click) neighbour windows that we measure. (click) Watch the windows: as the show gets brighter they turn yellow and red, the ones closest to the screen first – while people walk, cycle and take photos below.",
+      "video": "street_night"
+    },
+    {
+      "layout": "windows",
+      "time": "5:10",
+      "seconds": 40,
+      "eyebrow": "The result · every window, every frame",
+      "title": "Same show. Different hour. Different answer.",
+      "facts": [
+        {
+          "paint": "ev",
+          "title": "Evening · limit 10 lux",
+          "text": "0 of 28 windows over. Brightest window 7.2 lux.",
+          "color": "var(--ok)"
+        },
+        {
+          "paint": "ni",
+          "title": "After 23:00 · limit 2 lux",
+          "text": "18 of 28 windows over: dim the show or end it earlier.",
+          "color": "var(--bad)"
+        }
+      ],
+      "notes": "This is the result on the neighbour buildings across the street. (click) In the evening, with a 10 lux limit, our show is fine: none of the 28 windows is over the limit, and the brightest gets 7.2 lux. (click) But the same show after 23:00, when the limit is 2 lux, turns 18 of the 28 windows red. So the tool tells us: dim the show or end it earlier. (Example frame from our model; the live tool recalculates every frame.)",
+      "bg": "clip_melbourne",
+      "shade": "full"
+    },
+    {
+      "layout": "shot",
+      "bg": "clip_grid",
+      "shade": "full",
+      "paper": true,
+      "time": "5:50",
+      "seconds": 35,
+      "eyebrow": "The tool · Grasshopper",
+      "title": "A few sliders and toggles run the whole study",
+      "image": "assets/img/grasshopper.png",
+      "alt": "Grasshopper canvas: the Lux Map component with run, facade, windows, cd, limit, watt, flip and reset inputs and a report panel: 4374 LEDs, 0 of 28 windows over 10 lux, brightest window 7.19 lux, peak 9.82 lux, 198 W",
+      "items": [
+        {
+          "k": "run",
+          "text": "Starts the live show and the measurement",
+          "color": "var(--ok)"
+        },
+        {
+          "k": "webcam",
+          "text": "Your body drives the LED wall",
+          "color": "var(--gold)"
+        },
+        {
+          "k": "cd",
+          "text": "Brightness of one LED, from its datasheet",
+          "color": "var(--cyan)"
+        },
+        {
+          "k": "limit",
+          "text": "10 lux evening, 2 lux after the curfew",
+          "color": "var(--pink)"
+        },
+        {
+          "k": "watt · reset",
+          "text": "Power use, and a fresh start for peaks",
+          "color": "var(--soft)"
+        }
+      ],
+      "note": "Live report: windows over the limit now and at any time, brightest window, peak, and power in W and kWh.",
+      "notes": "This is the Grasshopper side. (click) Run starts the live show and the measurement. (click) The webcam toggle lets your body drive the LED wall. (click) cd is the brightness of one LED, from the product datasheet. (click) limit is 10 lux in the evening, 2 after the curfew. (click) watt gives the power use, reset clears the peaks. (click) The yellow panel is the live report: here 4,374 LEDs, none of the 28 windows over 10 lux, brightest window 7.19 lux, 198 watts."
+    },
+    {
+      "layout": "live",
+      "bg": "our_led",
+      "shade": "full",
+      "time": "6:25",
+      "seconds": 60,
+      "eyebrow": "Live demo",
+      "title": "From our bodies to the wall",
+      "ownVideo": "assets/video/our_led.mp4",
+      "placeholder": "Our video here",
+      "bullets": [
+        {
+          "k": "Move:",
+          "text": "the camera finds both of us and our silhouettes glow"
+        },
+        {
+          "k": "Wave:",
+          "text": "silk streams follow our arms"
+        },
+        {
+          "k": "Watch:",
+          "text": "on the laptop, the neighbours’ windows change colour live"
+        }
+      ],
+      "notes": "Here is how it works. (click) On the left, the two of us dancing in front of the webcam. (click) On the right, the same moment as the LED wall shows it: our bodies become glowing silhouettes and our movement throws silk streams of light. (click) Below is our laptop while it runs: the webcam tracks our bodies, the LED show is drawn, and Rhino and Grasshopper measure the light reaching every neighbour window."
+    },
+    {
+      "layout": "statement",
+      "bg": "copenhagen_greenhouse",
+      "shade": "left",
+      "time": "7:25",
+      "seconds": 30,
+      "eyebrow": "Our message",
+      "title": "Celebrate the city without keeping anyone awake",
+      "points": [
+        {
+          "k": "Play ·",
+          "text": "an interactive projection anyone can join",
+          "color": "var(--pink)"
+        },
+        {
+          "k": "Calculate ·",
+          "text": "the lux at every window, live",
+          "color": "var(--cyan)"
+        },
+        {
+          "k": "Comfort ·",
+          "text": "dim, schedule or redesign until every window is green",
+          "color": "var(--ok)"
+        }
+      ],
+      "notes": "So our message is simple: celebrate the city without keeping anyone awake. (click) Play: an interactive projection anyone can join. (click) Calculate: the lux at every window, live, while you design. (click) Comfort: dim the show, change its schedule or redesign it, until every window is green."
+    },
+    {
+      "layout": "close",
+      "bg": "clip_floral",
+      "shade": "soft",
+      "gallery": false,
+      "time": "7:55",
+      "seconds": 15,
+      "title": "Thank you",
+      "line": "Lux Map Simulator · Mapping where every lux goes",
+      "link": "https://github.com/samihaabedanur/Computational_Hackathon_Team_Samiha_Kazuko",
+      "names": "Samiha Abeda Nur · Kazuko Nakao · Daria Basha · IAAC 2026",
+      "notes": "Thank you. Everything – the LED show, the Grasshopper tool and the Rhino street – is open on our GitHub. We’re happy to take questions – or come and dance in front of the camera."
+    }
+  ]
+}
