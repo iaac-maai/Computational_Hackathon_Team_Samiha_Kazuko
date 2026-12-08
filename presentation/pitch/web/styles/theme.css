@@ -1,0 +1,18 @@
+/* Lux Map pitch – theme: "neon nocturne". Night ink, light that glows. Change colours and sizes here. */
+:root{
+  --ink:#07060D;        /* night */
+  --ink2:#110E1C;
+  --light:#F3EFE8;      /* warm white text */
+  --soft:#C9C4D8;
+  --mute:#8E89A3;
+  --pink:#FF4FB3;       /* projection magenta */
+  --cyan:#3FD3E0;       /* projection cyan */
+  --gold:#F5C542;       /* garland gold */
+  --ok:#3DDC84; --warn:#F5C542; --bad:#FF5A5A;
+  --head:'Syne',Verdana,sans-serif;
+  --font:'DM Sans',Arial,sans-serif;
+  --big:clamp(54px,7.4vw,140px);
+  --title:clamp(36px,4.6vw,84px);
+  --body:clamp(18px,1.75vw,32px);
+  --small:clamp(14px,1.2vw,22px);
+}
