@@ -13,6 +13,9 @@ Demo video: [media/led_wall_demo.mp4](media/led_wall_demo.mp4) (19 s, dancer mod
 - A moving body lights up the LEDs it covers, with glow, fading trail and white sparkles.
 - Sliders for colour, glow, sparkle and trail, live in the viewport.
 - Webcam mode: a small Python script finds your body and streams it to Grasshopper.
+- **Lux Map Simulator** (*Mapping where every lux goes*): the animation goes onto a facade in a
+  3D Barcelona street, and the tool estimates the light (lux) at each neighbour's window:
+  green = OK, yellow = close to the limit (10 lux), red = too bright. Plus LED power in W.
 
 ## Quick start
 
@@ -20,6 +23,8 @@ Demo video: [media/led_wall_demo.mp4](media/led_wall_demo.mp4) (19 s, dancer mod
 2. Maximise the **Front** view. The dancer animates; play with the sliders.
 3. Webcam: set **webcam = True**, then run `led_wall/webcam/body_tracker.py`
    (VS Code: Run and Debug → *Webcam -> LED wall*).
+4. Lux Map: open `lux_map/street.3dm` in Rhino **first**, then `led_wall/LED_Wall.gh`.
+   Maximise the **Perspective** view: the dancer is on the facade, the windows are coloured.
 
 Install for webcam mode (Windows, PowerShell):
 
@@ -37,7 +42,11 @@ led_wall/
   README.md                    short user guide
   webcam/body_tracker.py       webcam → MediaPipe → UDP → Grasshopper
   webcam/models/               MediaPipe pose model
+lux_map/
+  street.3dm                   Barcelona street (layers "LED Facade" and "Windows")
+  lux_map_component.py         code of the Lux Map component
 docs/DOCUMENTATION.md          full documentation (objectives, architecture, limits)
+docs/FOR_KAZUKO.md             Lux Map step-by-step guide and test list
 presentation/                  presentation draft
 media/                         screenshots and demo video
 .vscode/launch.json            VS Code run buttons

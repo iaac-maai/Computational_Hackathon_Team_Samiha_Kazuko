@@ -10,6 +10,15 @@
       "console": "integratedTerminal"
     },
     {
+      "name": "Replay newest take -> LED wall",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/led_wall/webcam/body_tracker.py",
+      "args": ["--replay"],
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "console": "integratedTerminal"
+    },
+    {
       "name": "Fake body (no camera) -> LED wall",
       "type": "debugpy",
       "request": "launch",
