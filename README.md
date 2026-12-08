@@ -204,12 +204,6 @@ media/                         screenshots, Lux Map tests and demo video
 - [docs/LIVE_SHOW.md](docs/LIVE_SHOW.md): the live show, keys and troubleshooting.
 - [presentation/README.md](presentation/README.md): the pitch presentation.
 
-## Team
-
-- Samiha Abeda Nur
-- Kazuko Nakao
-- Daria Basha
-
 ## Credits
 
 IAAC Computational Design hackathon, December 2026.
