@@ -13,11 +13,11 @@ lighting that reacts to a moving body (a built-in dancer, your own Rhino curves,
 or *you*, live through a webcam with MediaPipe), so designers can test how it
 looks, and where its light goes, before it is switched on.
 
-[![Lux Map: the show on a Barcelona facade at night, neighbour windows turn green, yellow or red](media/lux_map_street.gif)](presentation/pitch/web/assets/video/street_night.mp4)
+<a href="presentation/pitch/web/assets/video/street_night.mp4"><img src="media/lux_map_street.gif?v=2" width="560" alt="Lux Map: the show on a Barcelona facade at night, neighbour windows turn green, yellow or red"></a>
 
 ## Video of the tool in use
 
-[![Live LED wall: people in front of the webcam become the light show, LED by LED](media/led_wall_live.gif)](presentation/pitch/web/assets/video/our_led.mp4)
+<a href="presentation/pitch/web/assets/video/our_led.mp4"><img src="media/led_wall_live.gif?v=2" width="560" alt="Live LED wall: people in front of the webcam become the light show, LED by LED"></a>
 
 People in front of the webcam become the light show on the LED wall (click for the full video). More videos:
 
