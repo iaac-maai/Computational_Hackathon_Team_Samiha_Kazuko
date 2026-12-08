@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lux Map Simulator – Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500..800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="styles/theme.css">
+<link rel="stylesheet" href="styles/deck.css">
+</head>
+<body>
+<!-- background: a full-screen video for each slide (two layers that cross-fade) -->
+<div id="bg" aria-hidden="true">
+  <video class="layer" muted loop playsinline preload="auto"></video>
+  <video class="layer" muted loop playsinline preload="auto"></video>
+  <div id="shade"></div>
+</div>
+<!-- floating video gallery in depth: the camera flies forward on every slide -->
+<div id="space" aria-hidden="true"><div id="world"></div></div>
+<div id="stars" aria-hidden="true"></div>
+
+<main id="stage" aria-live="polite"></main>
+
+<div id="chrome">
+  <div id="progress"><i></i></div>
+  <nav id="controls" aria-label="Slide controls">
+    <button id="prev" aria-label="Previous slide">&#8592;</button>
+    <span id="count">1 / 15</span>
+    <button id="next" aria-label="Next">&#8594;</button>
+    <button id="notesBtn" aria-label="Show speaker notes" title="Speaker notes (N)">Notes</button>
+    <button id="fsBtn" aria-label="Full screen" title="Full screen (F)">&#x26F6;</button>
+  </nav>
+</div>
+
+<aside id="notes" hidden>
+  <header><b id="notesTitle"></b><span id="notesTime"></span><span id="timer">00:00</span><button id="timerReset">Reset timer</button></header>
+  <p id="notesText"></p>
+</aside>
+
+<div id="loadError" hidden>
+  <h2>The slides could not load.</h2>
+  <p>Browsers block <code>slides.json</code> when <code>index.html</code> is opened straight from a folder.<br>
+  Double-click <b>Start presentation.bat</b> instead (it serves this folder at http://localhost:8800).</p>
+</div>
+
+<script src="js/deck.js"></script>
+</body>
+</html>

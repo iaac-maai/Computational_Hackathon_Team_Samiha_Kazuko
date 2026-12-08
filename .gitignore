@@ -19,3 +19,7 @@ desktop.ini
 # Local Claude notes (not part of the project)
 CLAUDE_draft.md
 .claude/
+
+# Presentation build leftovers (made by presentation/pitch/make_*.py)
+presentation/pitch/pptx_build/
+presentation/pitch/LuxMap_Pitch.html
