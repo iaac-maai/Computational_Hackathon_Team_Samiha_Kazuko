@@ -631,6 +631,10 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
         if cam_status:
             source += " | " + cam_status
 
+        # HIGH QUALITY: led_show.py sends the finished LED picture -> just show it
+        if cam is not None and cam.get("led"):
+            return self._show_led_picture(cam["led"], W, H, st, now, run, source)
+
         # 0) fade the body after-image and the stream streaks of the previous frame
         if run:
             for i in list(energy):
@@ -1033,6 +1037,51 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
 
         off = OFF_COLOR
         out_cols = [off] * (nx * nz)
+        for i, c in cols.items():
+            out_cols[i] = System.Drawing.Color.FromArgb(c[0], c[1], c[2])
+        return info, pts, out_cols
+
+    # ------------------------------------------- picture from led_show.py
+    def _show_led_picture(self, led, W, H, st, now, run, source):
+        import base64
+        gw, gh = int(led["w"]), int(led["h"])
+        raw = base64.b64decode(led["rgb"])            # RGB bytes, bottom row first
+        spx, spz = W / (gw - 1.0), H / (gh - 1.0)
+        key = ("show", gw, gh, W, H)
+        if st.get("show_key") != key:
+            st["show_key"] = key
+            st["show_pts"] = [rg.Point3d(ix * spx, 0, iz * spz) for iz in range(gh) for ix in range(gw)]
+            oc = rg.PointCloud()
+            oc.AddRange(st["show_pts"])
+            st["show_off"] = oc
+        pts = st["show_pts"]
+        cols, bright = {}, {}
+        lit = rg.PointCloud()
+        for i in range(gw * gh):
+            r, g, b = raw[3 * i], raw[3 * i + 1], raw[3 * i + 2]
+            m = max(r, g, b)
+            if m > 14:                                 # LED is on
+                cols[i] = (r, g, b)
+                bright[i] = m / 255.0
+                lit.Add(pts[i], System.Drawing.Color.FromArgb(r, g, b))
+        self.W, self.H = W, H
+        self.off_cloud = st["show_off"]
+        self.lit = lit
+        self.box = rg.BoundingBox(rg.Point3d(-0.2, -0.2, -0.2), rg.Point3d(W + 0.2, 0.2, H + 0.2))
+        self.dot = max(3, int(min(spx, spz) * 70))
+        sc.sticky["luxmap_frame"] = {"nx": gw, "nz": gh, "W": W, "H": H,
+                                     "cols": cols, "bright": bright, "t": now}
+        info = "LEDs: %d x %d = %d | lit: %d | HIGH QUALITY picture from led_show.py | body: %s" % (
+            gw, gh, gw * gh, len(cols), source)
+        if run:
+            comp = ghenv.Component
+            doc = comp.OnPingDocument()
+            if doc is not None:
+                def _again(d):
+                    comp.ExpireSolution(False)
+                doc.ScheduleSolution(20, Grasshopper.Kernel.GH_Document.GH_ScheduleDelegate(_again))
+            return info + " | pause (run = False) to output points", None, None
+        out_cols = [OFF_COLOR] * (gw * gh)
         for i, c in cols.items():
             out_cols[i] = System.Drawing.Color.FromArgb(c[0], c[1], c[2])
         return info, pts, out_cols

@@ -1,4 +1,4 @@
-# LED Wall simulator (Rhino 8 + Grasshopper)
+# Lux Map Simulator: LED Wall component (Rhino 8 + Grasshopper)
 
 A Grasshopper tool that simulates an interactive LED wall. A moving body appears
 as a shaded silhouette of white glitter (it looks 3D, lit from the upper left),

@@ -1,0 +1,27 @@
+LUX MAP SIMULATOR - Mapping where every lux goes
+================================================
+
+Hi Kazuko! The coding and the 3D street are DONE and working.
+You don't need to build anything. Just open and play:
+
+1. Open Rhino 8  ->  File > Open  ->  lux_map\street.3dm      (ALWAYS FIRST)
+2. Type Grasshopper  ->  File > Open Document  ->  led_wall\LED_Wall.gh
+3. In Rhino: type NamedView, double-click "neighbour" (or "street" / "bird").
+   You see the dancer with coloured streams moving on the building, and the
+   neighbours' windows coloured green / yellow / red.
+4. The yellow panel next to the "Lux Map" component is the report:
+   windows over the limit, brightest window (lux), highest peak, power.
+
+Sliders to try:
+- Lux Map  cd     = brightness of one LED (1 = normal, 2 = too bright)
+- Lux Map  limit  = allowed lux at a window (10 = evening, 2 = after midnight)
+- Lux Map  reset  = button, clears the peak values
+- LED Wall glow   = halo size (0.3 = sharp dancer, 1.0 = big glow)
+- LED Wall hue    = start colour of the streams
+
+Webcam (optional): needs Python and the packages in requirements.txt.
+  LED Wall: webcam = True, then run led_wall\webcam\body_tracker.py
+  (VS Code: Run and Debug > "Webcam -> LED wall").
+
+Presentation: Samiha will send you the link.
+GitHub: github.com/samihaabedanur/Computational_Hackathon_Team_Samiha_Kazuko

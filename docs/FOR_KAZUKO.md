@@ -163,6 +163,9 @@ presentation ("we tested it"). Send Samiha the filled table and 2–3 screenshot
 
 ## The Lux Map code
 
+> ℹ️ **Newest code:** the files `lux_map/lux_map_component.py` and `led_wall/led_wall_component.py`
+> are always the current version (merged with Samiha's GitHub update on 8 December). The copy below is older.
+
 Copy all the code below, from the first line `# Lux Map Simulator - Lux Map component` to the last
 line `d.DrawPointCloud(self.lit_cloud, self.dot + 2)`, and paste it into the Lux Map component (Step 3a).
 

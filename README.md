@@ -1,7 +1,20 @@
-# LED Wall Simulator
+# Lux Map Simulator
 
-**Rhino 8 + Grasshopper tool to design interactive LED walls that react to a moving body**:
-a built-in dancer, your own Rhino curves, or *you*, live through a webcam (MediaPipe).
+*Mapping where every lux goes.*
+
+Every Christmas, Barcelona's narrow streets fill with LED lights and LED facades
+just a few metres from people's bedroom windows. They are designed as a show, in
+2D renders; how much light reaches the neighbours, and how much energy it uses,
+is checked late or not at all.
+
+**Lux Map Simulator** is a Rhino 8 + Grasshopper tool to design interactive LED
+lighting that reacts to a moving body (a built-in dancer, your own Rhino curves,
+or *you*, live through a webcam with MediaPipe), so designers can test how it
+looks, and where its light goes, before it is switched on.
+
+> **Status:** the LED Wall component (2D wall, body tracking, effects) works.
+> Mapping the LEDs onto a 3D street and checking the light that reaches
+> neighbouring windows is in progress.
 
 ![LED wall demo](media/screenshot_demo.png)
 

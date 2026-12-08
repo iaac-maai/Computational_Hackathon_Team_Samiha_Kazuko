@@ -8,7 +8,7 @@ https://claude.ai/artifact/9dFAettAkegx5f3B31bTi5
 
 ## Outline (10 slides)
 
-1. Cover: LED Wall Simulator, team, date
+1. Cover: Lux Map Simulator (*Mapping where every lux goes*), team, date
 2. Objectives and goals
 3. Three ways to move the light (dancer, curves, webcam)
 4. System architecture (diagram)

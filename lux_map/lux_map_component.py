@@ -217,6 +217,15 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
             for m in rg.Mesh.CreateFromBrep(facade.ToBrep(), rg.MeshingParameters.FastRenderMesh) or []:
                 fm.Append(m)
             st["facade_mesh"] = fm
+            # LED screen: one mesh vertex per LED, coloured every frame
+            sm = rg.Mesh()
+            for q, nn in zip(st["pts"], st["nrm"]):
+                sm.Vertices.Add(q.X + nn.X * 0.01, q.Y + nn.Y * 0.01, q.Z + nn.Z * 0.01)
+            for iz in range(nz - 1):
+                for ix in range(nx - 1):
+                    a = iz * nx + ix
+                    sm.Faces.AddFace(a, a + 1, a + 1 + nx, a + nx)
+            st["screen"] = sm
         P, N = st["pts"], st["nrm"]
 
         # 3) lit LEDs of this frame: position, direction, brightness and colour
@@ -229,17 +238,32 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
             lit_cloud.Add(P[i], col)
             lit.append((P[i], N[i], frame_bright.get(i, 0.0), i, col))
 
-        # 4) light at each window (sum over the lit LEDs)
+        # 4) light at each window (sum over the lit LEDs).
+        #    Many LEDs (picture from led_show.py): neighbours are added together in
+        #    small blocks first (same total light, ~20x faster).
+        blk = 1 if len(lit) < 1500 else 3
+        cells = {}
+        for p, nl, b, i, _ in lit:
+            if b <= 0:
+                continue
+            ck = ((i % nx) // blk, (i // nx) // blk)
+            cc = cells.get(ck)
+            if cc is None:
+                cells[ck] = [p.X * b, p.Y * b, p.Z * b, b, nl.X, nl.Y, nl.Z]
+            else:
+                cc[0] += p.X * b; cc[1] += p.Y * b; cc[2] += p.Z * b; cc[3] += b
+        src = [(cc[0] / cc[3], cc[1] / cc[3], cc[2] / cc[3], cc[3], cc[4], cc[5], cc[6])
+               for cc in cells.values()]
         lux, cols = [], []
         for k, (c, n, _) in enumerate(st["wins"]):
             E = 0.0
-            for p, nl, b, _, _ in lit:
-                d = c - p
-                d2 = d.SquareLength
+            cx, cy, cz, wx, wy, wz = c.X, c.Y, c.Z, n.X, n.Y, n.Z
+            for px, py, pz, b, lx, ly, lz in src:
+                dx, dy, dz = cx - px, cy - py, cz - pz
+                d2 = dx * dx + dy * dy + dz * dz
                 if d2 < 1e-4:
                     continue
-                inv = 1.0 / math.sqrt(d2)
-                E += b * abs(nl * d) * inv * abs(n * d) * inv / d2
+                E += b * abs(lx * dx + ly * dy + lz * dz) * abs(wx * dx + wy * dy + wz * dz) / (d2 * d2)
             E *= cd
             lux.append(E)
             if E > st["peak"][k]:
@@ -266,6 +290,13 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
         self.off_cloud = st["off_cloud"]
         self.lit_cloud = lit_cloud
         self.facade_mesh = st["facade_mesh"]
+        screen = st["screen"]
+        vc = [OFF] * screen.Vertices.Count
+        for _, _, _, i, col in lit:
+            if i < len(vc):
+                vc[i] = col
+        screen.VertexColors.SetColors(System.Array[System.Drawing.Color](vc))
+        self.screen = screen
         self.win_meshes = [(w[2], col) for w, col in zip(st["wins"], cols)]
         self.buildings = st.get("buildings", [])
         box = facade.GetBoundingBox(True)
@@ -301,6 +332,7 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
             return
         d = args.Display
         d.DrawMeshShaded(self.facade_mesh, Rhino.Display.DisplayMaterial(System.Drawing.Color.FromArgb(10, 10, 12)))
+        d.DrawMeshFalseColors(self.screen)          # smooth LED screen
         for mesh in self.buildings:
             d.DrawMeshShaded(mesh, Rhino.Display.DisplayMaterial(BUILDING, 0.5))
         for mesh, col in self.win_meshes:
@@ -310,5 +342,9 @@ class MyComponent(Grasshopper.Kernel.GH_ScriptInstance):
         if not getattr(self, "ready", False):
             return
         d = args.Display
-        d.DrawPointCloud(self.off_cloud, self.dot, OFF)
-        d.DrawPointCloud(self.lit_cloud, self.dot + 2)
+        # bright LED dots on top of the screen (dots only when there are few LEDs)
+        if self.lit_cloud.Count < 2500:
+            d.DrawPointCloud(self.off_cloud, self.dot, OFF)
+            d.DrawPointCloud(self.lit_cloud, self.dot + 2)
+        else:
+            d.DrawPointCloud(self.lit_cloud, 3)
