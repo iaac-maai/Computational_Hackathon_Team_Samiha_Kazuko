@@ -13,18 +13,17 @@ lighting that reacts to a moving body (a built-in dancer, your own Rhino curves,
 or *you*, live through a webcam with MediaPipe), so designers can test how it
 looks, and where its light goes, before it is switched on.
 
-![Lux Map: a recorded take on the LED facade of the 3D street](media/screenshot_demo.png)
+[![Lux Map: the show on a Barcelona facade at night, neighbour windows turn green, yellow or red](media/lux_map_street.gif)](presentation/pitch/web/assets/video/street_night.mp4)
 
 ## Video of the tool in use
 
-[![Live LED show: two people in front of the webcam drive the LED wall](presentation/pitch/web/assets/video/our_demo.jpg)](presentation/pitch/web/assets/video/our_demo.mp4)
+[![Live LED wall: people in front of the webcam become the light show, LED by LED](media/led_wall_live.gif)](presentation/pitch/web/assets/video/our_led.mp4)
 
-Click the picture to play: two people in front of the webcam become the light show. More videos:
+People in front of the webcam become the light show on the LED wall (click for the full video). More videos:
 
 | Video | What you see |
 |---|---|
-| [LED wall close-up](presentation/pitch/web/assets/video/our_led.mp4) | the same show as single LED dots on the wall |
-| [Lux Map on the street](presentation/pitch/web/assets/video/street_night.mp4) | the show on a Barcelona facade at night, windows coloured green / yellow / red |
+| [Live LED show](presentation/pitch/web/assets/video/our_demo.mp4) | the high quality show for the projector, with particle streams |
 | [Grasshopper demo](media/led_wall_demo.mp4) | the LED Wall in Rhino: dancer mode and slider changes (19 s) |
 
 ## Objectives and goals
@@ -170,7 +169,7 @@ presentation/
   pitch/LuxMap_Pitch.pptx      PowerPoint version
   pitch/make_*.py              scripts that build the videos, PowerPoint and single HTML
   pitch/media/                 source pictures and videos for the presentation
-media/                         screenshots, Lux Map tests and demo video
+media/                         README GIFs, screenshots, Lux Map tests and demo video
 .vscode/launch.json            VS Code run buttons
 ```
 
@@ -186,4 +185,7 @@ media/                         screenshots, Lux Map tests and demo video
 
 IAAC Computational Design hackathon, December 2026.
 Uses Google MediaPipe (Apache 2.0), OpenCV and NumPy.
-License: MIT (see [LICENSE](LICENSE)).
+
+## License
+
+MIT License, see [LICENSE](LICENSE).
