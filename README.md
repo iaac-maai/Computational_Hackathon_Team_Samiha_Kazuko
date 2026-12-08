@@ -1,6 +1,8 @@
-# Computational_Hackathon_Team_Samiha_Kazuko_Daria
+# Computational Design: Hackathon
 
 ## Lux Map Simulator
+
+**Team:** Samiha Abeda Nur · Kazuko Nakao · Daria Basha
 
 *Mapping where every lux goes.*
 
