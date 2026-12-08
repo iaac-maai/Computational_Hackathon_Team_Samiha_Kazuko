@@ -1,7 +1,9 @@
-# LED Wall Simulator: documentation
+# Lux Map Simulator: documentation
 
-A Rhino 8 + Grasshopper tool to design and test **interactive LED walls** that react
-to a person's movement. You can drive it with a built-in dancer, with your own
+*Mapping where every lux goes.*
+
+A Rhino 8 + Grasshopper tool to design and test **interactive LED lighting**, such as
+Barcelona's Christmas lights and LED facades, that reacts to a person's movement. You can drive it with a built-in dancer, with your own
 curves drawn in Rhino, or live with your own body through a webcam.
 
 > Draft for the IAAC Computational Design hackathon, December 2026.
@@ -11,10 +13,20 @@ curves drawn in Rhino, or live with your own body through a webcam.
 
 ## 1. Objectives and goals
 
-**Problem.** Interactive LED installations (a dancer whose silhouette lights up a
-wall and scatters into particles) are usually prototyped directly in hardware or in
-game engines. Architects and designers who work in Rhino have no quick way to test
-how such a wall will look at a given size, LED density and colour before building it.
+**Problem.** Every Christmas, Barcelona's streets fill with LED lights, and more
+shops and buildings add bright, moving LED facades. In dense neighbourhoods such as
+the Eixample, Gràcia or the Gothic Quarter, streets are narrow, so balconies and
+bedroom windows are only a few metres from the lights. These installations are
+designed as a show, judged in 2D renders and videos, and usually prototyped in
+hardware or game engines. Their impact on the surroundings (light entering
+neighbours' homes, glare and flashing for people in the street, light pollution and
+energy use) is checked late, by specialists, or only after they are switched on.
+Architects and designers who work in Rhino have no quick way to test this while
+they are still designing.
+
+**In one sentence.** Festive and interactive LED lighting is designed for the show,
+but where its light goes is checked too late; Lux Map Simulator lets designers see
+it in Rhino before anything is installed.
 
 **Goal.** A simple design tool inside Rhino/Grasshopper that lets a designer:
 
@@ -22,9 +34,12 @@ how such a wall will look at a given size, LED density and colour before buildin
 2. see how a **moving body** reads on that LED grid (silhouette, glow, trail, sparkles);
 3. try **colour and effect settings** with sliders, in real time;
 4. test it **with a real person** through a normal laptop webcam;
-5. export the LED points and colours (for baking, drawings or a later hardware step).
+5. export the LED points and colours (for baking, drawings or a later hardware step);
+6. *(in progress)* place the LEDs on a **3D street or facade** and see how much light
+   reaches each **neighbouring window**, plus the power used.
 
-**Users.** Architecture / interaction design students, exhibition and stage designers.
+**Users.** Architects and lighting / media-facade designers, city teams planning
+festive lighting, interaction design students, exhibition and stage designers.
 
 ---
 
@@ -195,7 +210,9 @@ model page into `led_wall/webcam/models/`.
 
 ## 8. Future work
 
-- Curved / irregular LED surfaces (map LEDs onto any Rhino surface).
+- **Lux map (in progress):** map LEDs onto any Rhino surface (a Barcelona street,
+  a curved facade) and estimate the light reaching each neighbouring window,
+  frame by frame, with a green / yellow / red check against a limit and the power used.
 - Several people, colour per person.
 - Record button: camera + wall side by side to MP4.
 - Export LED colour frames (CSV / DMX / Art-Net) to drive a real LED controller.

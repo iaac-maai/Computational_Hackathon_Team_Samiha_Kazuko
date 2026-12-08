@@ -1,0 +1,102 @@
+:root {
+  --ink: #0E0F14;
+  --panel: #181A22;
+  --paper: #F4F2EE;
+  --soft: #B9BCC8;
+  --muted: #4A4E5C;
+  --magenta: #E25CF0;
+  --cyan: #45C8E6;
+}
+section {
+  padding: 128px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.light { background: var(--paper); color: var(--ink); }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.0; letter-spacing: -2px; }
+h2 { font-size: 72px; font-weight: 600; line-height: 1.05; letter-spacing: -1px; }
+h3 { font-size: 32px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; font-size: 32px; line-height: 1.4; color: var(--soft); }
+section.light p { color: var(--muted); }
+.eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--cyan); }
+section.light .eyebrow { color: #A23BB0; }
+.small { font-size: 24px; }
+
+/* cover */
+.cover { padding: 0; flex-direction: row; gap: 0; }
+.cover .left { width: 960px; padding: 128px; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .left h1 { color: var(--paper); }
+.cover .left .sub { font-size: 44px; line-height: 1.25; color: var(--soft); }
+.cover .hero { width: 960px; height: 1080px; object-fit: cover; }
+.accent-m { color: var(--magenta); }
+.accent-c { color: var(--cyan); }
+
+/* card rows */
+.cards { display: flex; gap: 32px; }
+.card { flex: 1; background: var(--panel); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+section.light .card { background: #E7E4DE; }
+.card .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; font-weight: 700; color: var(--magenta); line-height: 1; }
+section.light .card .num { color: #A23BB0; }
+.card p { font-size: 24px; }
+
+/* two columns */
+.cols { display: flex; gap: 64px; flex: 1; }
+.cols > div { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--cyan); width: 64px; line-height: 1; }
+.step h3 { font-size: 32px; }
+.step p { font-size: 24px; }
+
+/* table */
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 14px 20px; font-size: 24px; border-bottom: 1px solid #2C2F3A; }
+th { font-family: 'Space Grotesk', Arial, sans-serif; color: var(--cyan); font-weight: 600; }
+td { color: var(--soft); }
+td b { color: var(--paper); }
+section.light th { color: #A23BB0; }
+section.light td { color: var(--muted); border-bottom: 1px solid #D3CFC7; }
+section.light td b { color: var(--ink); }
+
+/* video placeholder */
+.videobox { flex: 1; border: 3px dashed var(--muted); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.videobox p { text-align: center; }
+
+/* statement */
+.statement { background: var(--magenta); justify-content: center; }
+.statement h1 { color: var(--ink); font-size: 120px; }
+.statement p { color: var(--ink); font-size: 44px; }
+
+/* arrival motion */
+.rise { animation: rise 600ms ease-out both; }
+.d1 { animation-delay: 150ms; }
+.d2 { animation-delay: 300ms; }
+.d3 { animation-delay: 450ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+.compact .card { padding: 28px 36px; gap: 8px; }
+
+
+/* Lux Map additions */
+.accent-p { color: #8E2F9C; }
+.cover .left > div > p:not(.sub) { font-size: 32px; }
+.cards.five .card { padding: 32px; }
+.cards.five .card .num { font-size: 44px; }
+.shot { width: 100%; height: 600px; object-fit: contain; background: #05060A; border-radius: 16px; }
+.looklist { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.looklist p { font-size: 24px; }
+.legend { display: flex; gap: 48px; }
+.legend p { font-size: 24px; display: flex; align-items: center; gap: 12px; }
+.chip { display: inline-block; width: 28px; height: 28px; border-radius: 6px; }
+.chip.g { background: #3CC85A; }
+.chip.y { background: #F0BE28; }
+.chip.r { background: #E63C32; }
+.formula { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; color: var(--paper); background: var(--panel); border-radius: 16px; padding: 40px 48px; }
+.statement .small { color: var(--ink); font-size: 24px; }
